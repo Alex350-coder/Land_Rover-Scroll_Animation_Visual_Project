@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-warm-sand: #b7a48d;
+  --color-stone-gray: #7d786f;
+  --color-graphite: #2e3135;
+  --color-matte-black: #191919;
+  --color-soft-white: #f4f4f2;
+  --color-steel: #55585d;
+  --color-smoked-silver: #a3a5a7;
+  --color-charcoal: #111214;
+  --color-charcoal-raised: #17181a;
+
+  --font-display: var(--font-archivo);
+  --font-body: var(--font-inter);
+}
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 600ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--color-charcoal);
+  color: var(--color-soft-white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-warm-sand);
+  color: var(--color-matte-black);
+}
+
+.glass-panel {
+  background: color-mix(in srgb, var(--color-graphite) 45%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid color-mix(in srgb, var(--color-soft-white) 12%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
